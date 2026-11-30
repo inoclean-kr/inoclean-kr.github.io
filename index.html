@@ -101,11 +101,8 @@
   }
   .header.is-scrolled{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(8,64,51,.08);height:68px;}
   .header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;}
-  .logo{display:flex;align-items:center;gap:11px;flex-shrink:0;}
-  .logo-mark{width:40px;height:40px;flex-shrink:0;}
-  .logo-text{display:flex;flex-direction:column;line-height:1.1;}
-  .logo-text strong{font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--navy);}
-  .logo-text span{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--sky);margin-top:3px;}
+  .logo{display:flex;align-items:center;flex-shrink:0;}
+  .logo-img{display:block;height:46px;width:auto;max-width:none;}
 
   .nav{display:flex;align-items:center;gap:34px;}
   .nav a.nav-link{
@@ -534,8 +531,12 @@
   /* ---------- Footer ---------- */
   .footer{background:linear-gradient(180deg,#065F46 0%,#043D2E 100%);color:#A9C9BE;padding:52px 0 34px;}
   .footer-top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.10);}
-  .footer .logo-text strong{color:#fff;}
-  .footer .logo-text span{color:#7DD3FC;}
+  .footer-logo{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#fff;border-radius:14px;padding:12px 18px;margin-bottom:18px;
+    box-shadow:0 12px 28px rgba(0,0,0,.22);
+  }
+  .footer-logo img{display:block;height:46px;width:auto;max-width:none;}
   .footer-info{display:grid;gap:7px;font-size:13.5px;line-height:1.7;}
   .footer-info strong{color:#D8EDE5;font-weight:700;}
   .footer-info a:hover{color:#7DD3FC;}
@@ -631,6 +632,9 @@
   }
   @media (max-width:600px){
     .wrap{padding:0 18px;}
+    .logo-img{height:40px;}
+    .footer-logo{padding:10px 14px;}
+    .footer-logo img{height:40px;}
     .hero{padding-top:calc(var(--header-h) + 30px);}
     .hero-actions{flex-direction:column;align-items:stretch;}
     .hero-actions .btn{justify-content:center;}
@@ -669,20 +673,7 @@
 <header class="header" id="header">
   <div class="wrap">
     <a class="logo" href="#hero" aria-label="이노크린 홈으로">
-      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="lg1" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#0284C7"/><stop offset="1" stop-color="#059669"/>
-          </linearGradient>
-        </defs>
-        <rect width="48" height="48" rx="13" fill="#043D2E"/>
-        <path d="M24 9.5l11 4.1v9.2c0 6.9-4.6 11.4-11 13.7-6.4-2.3-11-6.8-11-13.7v-9.2l11-4.1z" fill="url(#lg1)"/>
-        <path d="M18.6 23.9l3.8 3.8 7.4-7.6" stroke="#043D2E" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="logo-text">
-        <strong>이노크린</strong>
-        <span>inoclean</span>
-      </span>
+      <img class="logo-img" src="logo-inocl.png" alt="INOCL 이노크린" width="310" height="134">
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
@@ -1143,16 +1134,8 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <a class="logo" href="#hero" aria-label="이노크린 홈으로" style="margin-bottom:16px;">
-          <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <rect width="48" height="48" rx="13" fill="#032F23"/>
-            <path d="M24 9.5l11 4.1v9.2c0 6.9-4.6 11.4-11 13.7-6.4-2.3-11-6.8-11-13.7v-9.2l11-4.1z" fill="url(#lg1)"/>
-            <path d="M18.6 23.9l3.8 3.8 7.4-7.6" stroke="#032F23" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="logo-text">
-            <strong>이노크린</strong>
-            <span>inoclean</span>
-          </span>
+        <a class="logo footer-logo" href="#hero" aria-label="이노크린 홈으로">
+          <img src="logo-inocl-full.png" alt="(주)이노씨엘 IN&amp;Out CLeaning" width="420" height="135">
         </a>
         <div class="footer-info" style="margin-top:16px;">
           <span>방역 · 살균 소독 · 해충방제 전문</span>
