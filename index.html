@@ -1542,8 +1542,8 @@
       <span class="r-ico">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.6v.4"/><circle cx="12" cy="12" r="9"/></svg>
       </span>
-      <h3>지금은 바로 접수가 어려웠어요</h3>
-      <p>네트워크 문제로 전송되지 않았습니다.<br>작성하신 내용을 문자로 바로 보내주세요.</p>
+      <h3>접수 여부를 확인하지 못했어요</h3>
+      <p>전송이 확인되지 않았습니다. 잠시 뒤 다시 시도하시거나<br>작성하신 내용을 문자로 보내주세요.</p>
       <div class="r-btns">
         <a class="btn btn-primary" id="reviewSmsFail" href="sms:01040807004">문자로 보내기</a>
         <button class="btn btn-ghost" type="button" id="reviewRetry">다시 시도</button>
@@ -2091,7 +2091,7 @@
       };
 
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 40000) : null;
 
       fetch(REVIEW_ENDPOINT, {
         method: "POST",
