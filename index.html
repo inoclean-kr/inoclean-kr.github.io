@@ -508,6 +508,8 @@
   .qc-form{display:grid;gap:14px;margin-top:20px;}
   .field label{display:block;font-size:12.5px;font-weight:800;color:#3C5A52;margin-bottom:7px;letter-spacing:-.01em;}
   .field label .req{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#FDECEC;color:#D1493F;font-size:10.5px;font-weight:800;letter-spacing:0;vertical-align:1px;}
+  .field label .opt{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#F0F5F3;color:#6E867D;font-size:10.5px;font-weight:800;letter-spacing:0;vertical-align:1px;}
+  .field-hint{margin-top:6px;font-size:12px;font-weight:700;color:#5E7B72;line-height:1.6;letter-spacing:-.01em;}
   .field .is-invalid,.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:#EE8F87;background:#FFF7F6;}
   .field input,.field select,.field textarea{
     width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);
@@ -1252,7 +1254,7 @@
         <div class="reveal">
           <span class="eyebrow">Customer Voice</span>
           <h2 class="s-title">이노크린을 이용해 보신<br><em>고객님들의 후기</em></h2>
-          <p class="s-desc">확인 후 등록된 실제 후기만 모아 두었습니다. 이용해 보셨다면 솔직한 후기를 남겨주세요.</p>
+          <p class="s-desc">실제로 이용해 주신 고객님들의 후기입니다. 이용해 보셨다면 솔직한 후기를 남겨주세요.</p>
         </div>
         <div class="reveal d1">
           <button class="btn btn-primary" type="button" data-open-review>
@@ -1266,7 +1268,7 @@
 
       <div class="review-foot reveal">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4.2"/></svg>
-        <span>보내주신 후기는 확인 후 홈페이지에 등록되며, 욕설·비방성 글이나 광고성·개인정보가 담긴 글은 등록되지 않을 수 있습니다.</span>
+        <span>욕설·비방성 글이나 광고성·개인정보가 담긴 글은 지양해 주세요. (부적절한 글은 게시가 제한될 수 있습니다.)</span>
       </div>
     </div>
   </section>
@@ -1480,7 +1482,7 @@
       </span>
       <div>
         <h3 id="reviewModalTitle">고객 후기 작성</h3>
-        <p>이용하신 공간과 솔직한 후기를 남겨주세요. 확인 후 홈페이지에 등록해 드립니다.</p>
+        <p>이용하신 공간과 솔직한 후기를 남겨주세요.</p>
       </div>
     </div>
 
@@ -1488,6 +1490,7 @@
       <div class="field">
         <label for="rvName">작성자명 / 상호명 <span class="req">필수</span></label>
         <input id="rvName" name="name" type="text" maxlength="40" placeholder="예) 김은해 / ○○식당" autocomplete="name" required>
+        <p class="field-hint">홈페이지 공개 시 가운데 글자가 *로 가려져 표시됩니다 (예: 고*해).</p>
       </div>
 
       <div class="field">
@@ -1519,19 +1522,30 @@
         <label for="rvText">후기 내용 <span class="req">필수</span></label>        <textarea id="rvText" name="message" rows="5" maxlength="1200" placeholder="예) 주방 바퀴벌레 때문에 연락드렸는데, 원인을 찾아주셔서 좋았어요." required></textarea>
       </div>
 
+      <div class="field">
+        <label for="rvContact">확인용 연락처 (전화번호 또는 뒷 4자리) <span class="req">필수</span></label>
+        <input id="rvContact" name="contact" type="text" maxlength="24" placeholder="예) 010-1234-5678 또는 5678" autocomplete="tel" inputmode="tel" required>
+        <p class="field-hint">방역 이용 확인용으로만 사용되며, 홈페이지에는 공개되지 않습니다.</p>
+      </div>
+
+      <div class="field">
+        <label for="rvSite">시공 지역 · 날짜 <span class="opt">선택</span></label>
+        <input id="rvSite" name="site" type="text" maxlength="60" placeholder="예: 양천구 목동 · 11월 말">
+      </div>
+
       <button class="btn btn-primary btn-submit" type="submit" id="reviewSubmit">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L11 14"/><path d="M21.5 3.5l-6.8 17.6-3.7-7.1-7.1-3.7z"/></svg>
         후기 보내기
       </button>
-      <p class="field-note">보내주신 내용은 확인 후 홈페이지에 등록됩니다. 욕설·비방성 글이나 광고성·개인정보가 담긴 글은 등록되지 않을 수 있습니다.</p>
+      <p class="field-note">욕설·비방성 글이나 광고성·개인정보가 담긴 글은 지양해 주세요. (부적절한 글은 게시가 제한될 수 있습니다.)</p>
     </form>
 
     <div class="review-result" id="reviewDone" hidden>
       <span class="r-ico">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
       </span>
-      <h3 id="reviewDoneTitle">후기가 접수되었습니다!</h3>
-      <p>확인 후 홈페이지에 등록해 드립니다.<br>소중한 후기 남겨주셔서 감사합니다.</p>
+      <h3 id="reviewDoneTitle">소중한 후기가 접수되었습니다!</h3>
+      <p>감사합니다.</p>
       <div class="r-btns">
         <button class="btn btn-primary" type="button" data-modal-close>확인</button>
       </div>
@@ -1819,6 +1833,30 @@
     return out;
   }
 
+  /* 작성자명·상호 가리기: 홈페이지에는 가운데 글자를 *로 바꿔서 표시합니다.
+     고은 → 고* / 고은해 → 고*해 / 이노크린 → 이**린 (공백은 그대로 유지) */
+  function maskReviewAuthor(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    if (s.indexOf("*") !== -1) return s;
+    var chars = s.split("");
+    var idx = [];
+    for (var i = 0; i < chars.length; i++) {
+      if (!/\s/.test(chars[i])) idx.push(i);
+    }
+    var n = idx.length;
+    if (n <= 1) {
+      if (n === 1) chars[idx[0]] = "*";
+      return chars.join("");
+    }
+    if (n === 2) {
+      chars[idx[1]] = "*";
+      return chars.join("");
+    }
+    for (var k = 1; k < n - 1; k++) chars[idx[k]] = "*";
+    return chars.join("");
+  }
+
   var ICON_HOME = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>';
   var ICON_CAFE = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M16 10h2.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M7 5.5c0-1 1-1.2 1-2.2M11 5.5c0-1 1-1.2 1-2.2"/><path d="M3 21h16"/></svg>';
   var ICON_OFFICE = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8.5 3.5v17M3.5 9.5h17"/><path d="M12.5 13.5h4M12.5 16.5h4"/></svg>';
@@ -1955,7 +1993,7 @@
       '<div class="review-stars" aria-label="별점 ' + rating + '점">' + starsMarkup(rating) + '</div>' +
       '<p class="review-text">' + esc(r.text) + '</p>' +
       '<div class="review-meta">' +
-        '<span class="review-who">' + esc(r.name) + '</span>' +
+        '<span class="review-who">' + esc(maskReviewAuthor(r.name)) + '</span>' +
         (r.space ? '<span class="review-tag">' + esc(r.space) + '</span>' : "") +
         '<span style="margin-left:auto;">' + esc(prettyDate(r.date)) + '</span>' +
       '</div>' +
@@ -1970,7 +2008,7 @@
       '<button class="btn btn-primary" type="button" data-open-review>' +
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 10.1l5.2-.7z"/></svg>' +
         '후기 작성하기</button>' +
-      '<span class="review-empty-note">확인 후 홈페이지에 등록해 드립니다</span>' +
+      '<span class="review-empty-note">부적절한 글은 게시가 제한될 수 있습니다</span>' +
     '</div>';
   }
 
@@ -1992,6 +2030,8 @@
   var rvName = document.getElementById("rvName");
   var rvSpace = document.getElementById("rvSpace");
   var rvText = document.getElementById("rvText");
+  var rvContact = document.getElementById("rvContact");
+  var rvSite = document.getElementById("rvSite");
 
   function setReviewState(state) {
     if (reviewForm) reviewForm.hidden = state !== "form";
@@ -2028,7 +2068,7 @@
   });
 
   if (reviewForm) {
-    [rvName, rvSpace, rvText].forEach(function (el) {
+    [rvName, rvSpace, rvText, rvContact, rvSite].forEach(function (el) {
       if (!el) return;
       var clear = function () { el.classList.remove("is-invalid"); };
       el.addEventListener("input", clear);
@@ -2048,7 +2088,8 @@
       var checks = [
         { el: rvName, bad: !String((rvName && rvName.value) || "").trim(), msg: "작성자명을 입력해 주세요" },
         { el: rvSpace, bad: !(rvSpace && rvSpace.value), msg: "이용 공간을 선택해 주세요" },
-        { el: rvText, bad: !String((rvText && rvText.value) || "").trim(), msg: "후기 내용을 입력해 주세요" }
+        { el: rvText, bad: !String((rvText && rvText.value) || "").trim(), msg: "후기 내용을 입력해 주세요" },
+        { el: rvContact, bad: !String((rvContact && rvContact.value) || "").trim(), msg: "확인용 연락처를 입력해 주세요" }
       ];
       for (var i = 0; i < checks.length; i++) {
         if (checks[i].bad) {
@@ -2073,6 +2114,8 @@
       var space = rvSpace.value;
       var rating = rated.value;
       var text = rvText.value.trim();
+      var contact = rvContact ? rvContact.value.trim() : "";
+      var site = rvSite ? rvSite.value.trim() : "";
 
       var originalLabel = reviewSubmit ? reviewSubmit.innerHTML : "";
       if (reviewSubmit) {
@@ -2087,7 +2130,9 @@
         "작성자": name,
         "이용 공간": space,
         "별점": rating + "점",
-        "후기 내용": text
+        "후기 내용": text,
+        "연락처_확인용": contact,
+        "시공_지역_날짜": site
       };
 
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -2116,7 +2161,7 @@
       }).catch(function () {
         if (reviewSmsFail) {
           reviewSmsFail.setAttribute("href", smsHref(
-            ["[이노크린 고객 후기]", "· 작성자: " + name, "· 이용 공간: " + space, "· 별점: " + rating + "점", "· 내용: " + text].join("\n")
+            ["[이노크린 고객 후기]", "· 작성자: " + name, "· 이용 공간: " + space, "· 별점: " + rating + "점", "· 내용: " + text, "· 연락처(확인용): " + contact, "· 시공 지역·날짜: " + (site || "-")].join("\n")
           ));
         }
         setReviewState("fail");
