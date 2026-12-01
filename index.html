@@ -91,6 +91,8 @@
   .s-title em{font-style:normal;color:var(--sky);}
   .s-desc{margin-top:16px;font-size:clamp(15px,1.4vw,17px);color:var(--muted);max-width:640px;}
 
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
   /* ---------- Header ---------- */
   .header{
     position:fixed;top:0;left:0;right:0;z-index:60;
@@ -107,9 +109,10 @@
   .logo{display:flex;align-items:center;flex-shrink:0;}
   .logo-img{display:block;height:50px;width:auto;max-width:none;}
 
-  .nav{display:flex;align-items:center;gap:34px;}
+  .nav{display:flex;align-items:center;gap:26px;}
   .nav a.nav-link{
-    position:relative;font-size:15px;font-weight:600;color:#2F4A42;padding:8px 0;
+    position:relative;font-size:14.5px;font-weight:600;color:#2F4A42;padding:8px 0;
+    white-space:nowrap;
     transition:color .2s ease;
   }
   .nav a.nav-link::after{
@@ -531,6 +534,195 @@
   .qc-hint a{color:var(--sky);font-weight:800;}
   .qc-hint a:hover{text-decoration:underline;}
 
+  /* ---------- Stories (blog) ---------- */
+  #stories{
+    background:
+      radial-gradient(760px 420px at 100% 0%,rgba(56,189,248,.08),transparent 62%),
+      #fff;
+  }
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,30px);}
+  .filter-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 17px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    color:#3E5A53;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  }
+  .filter-btn:hover{border-color:#BFDCD2;color:var(--navy);transform:translateY(-1px);}
+  .filter-btn.is-active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 22px rgba(6,95,70,.22);}
+
+  .story-empty{
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    padding:22px 26px;border-radius:18px;margin-bottom:20px;
+    background:linear-gradient(120deg,#EFF9FE,#EAFBF3);border:1px solid #D8EEE8;
+  }
+  .story-empty[hidden]{display:none;}
+  .story-empty .ico{
+    width:46px;height:46px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;
+    background:#fff;color:#0284C7;border:1px solid #DCEEF8;
+  }
+  .story-empty strong{display:block;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.45;}
+  .story-empty p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.6;}
+  .story-empty .btn{margin-left:auto;}
+
+  .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .story-card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:0;
+    font-family:inherit;text-align:left;color:inherit;
+    box-shadow:0 1px 2px rgba(8,64,51,.03),0 10px 26px rgba(8,64,51,.045);
+    transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+  }
+  .story-card.is-link{cursor:pointer;}
+  .story-card.is-link:hover{transform:translateY(-6px);border-color:#B9E3D4;box-shadow:0 22px 44px rgba(8,64,51,.11);}
+  .story-thumb{
+    position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(135deg,#EAF8FF,#E8FBF3);color:#0284C7;border-bottom:1px solid #EAF4F0;
+  }
+  .story-thumb img{width:100%;height:100%;object-fit:cover;}
+  .story-cat{
+    position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:5px;
+    padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.95);
+    border:1px solid #DCEDE7;color:#047857;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  }
+  .story-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .story-body h3{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.45;}
+  .story-body p{font-size:13.8px;color:var(--muted);line-height:1.7;}
+  .story-meta{
+    margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:12px;color:#7E978F;font-weight:600;border-top:1px dashed #E7F2EE;
+  }
+  .story-more{display:inline-flex;align-items:center;gap:5px;color:var(--sky);font-weight:800;}
+  .story-card.is-placeholder{border-style:dashed;border-color:#CFE3DC;background:linear-gradient(180deg,#FBFEFD,#F7FCFA);box-shadow:none;}
+  .story-card.is-placeholder .story-thumb{background:linear-gradient(135deg,#F2FAFD,#F0FBF6);color:#A9C6BD;border-bottom-color:#E9F3EF;}
+  .story-card.is-placeholder .story-body h3{color:#4E6A62;}
+  .story-card.is-placeholder .story-body p{color:#829891;}
+  .ph-badge{
+    position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:5px;
+    padding:6px 11px;border-radius:999px;background:#fff;border:1px dashed #CFE3DC;
+    color:#7E978F;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  }
+
+  /* ---------- Reviews ---------- */
+  #reviews{
+    background:
+      radial-gradient(780px 430px at 2% 0%,rgba(56,189,248,.13),transparent 62%),
+      radial-gradient(700px 400px at 100% 100%,rgba(5,150,105,.09),transparent 60%),
+      linear-gradient(180deg,#F0FAF6 0%,#F7FCFD 100%);
+    border-top:1px solid #E6F2EE;
+    border-bottom:1px solid #E6F2EE;
+  }
+  #reviews .eyebrow{color:#047857;}
+  #reviews .eyebrow::before{background:linear-gradient(90deg,var(--emerald),var(--sky-bright));}
+  #reviews .s-title em{color:var(--emerald);}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .review-card{
+    display:flex;flex-direction:column;gap:10px;
+    background:#fff;border:1px solid #DCECE7;border-radius:20px;padding:24px 24px 20px;
+    box-shadow:0 1px 2px rgba(8,64,51,.03),0 12px 28px rgba(8,64,51,.05);
+  }
+  .review-stars{display:inline-flex;gap:2px;font-size:15px;line-height:1;color:#F5B323;}
+  .review-stars .off{color:#DCEBE5;}
+  .review-text{font-size:14.5px;color:#31504A;line-height:1.78;flex:1;white-space:pre-line;}
+  .review-meta{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;margin-top:2px;
+    border-top:1px dashed #E7F2EE;font-size:12.5px;font-weight:700;color:#68827A;
+  }
+  .review-who{color:var(--navy);font-weight:800;}
+  .review-tag{padding:3px 9px;border-radius:999px;background:var(--emerald-soft);color:#047857;font-size:11px;font-weight:800;}
+  .review-empty{
+    grid-column:1/-1;position:relative;overflow:hidden;text-align:center;
+    background:#fff;border:1px solid #D9EDE6;border-radius:24px;
+    padding:clamp(30px,4.4vw,48px) clamp(22px,4vw,40px);
+    box-shadow:0 20px 46px rgba(8,64,51,.08);
+  }
+  .review-empty::before{display:none;}
+  .review-empty .re-stars{display:inline-flex;gap:5px;font-size:26px;line-height:1;color:#F5B323;margin-bottom:16px;letter-spacing:2px;}
+  .review-empty strong{display:block;font-size:clamp(19px,2.4vw,23px);font-weight:800;color:var(--navy);letter-spacing:-.035em;line-height:1.4;}
+  .review-empty p{font-size:14.5px;color:var(--muted);margin-top:9px;line-height:1.7;}
+  .review-empty .btn{margin-top:24px;padding:15px 28px;font-size:15.5px;}
+  .review-empty-note{display:block;margin-top:14px;font-size:12px;color:#829891;font-weight:600;}
+  .review-foot{margin-top:18px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:#6E867D;font-weight:600;}
+
+  /* ---------- Modals ---------- */
+  body.modal-open{overflow:hidden;}
+  .modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal.is-open{display:flex;}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(4,44,34,.52);opacity:0;transition:opacity .25s ease;}
+  .modal.is-open .modal-backdrop{opacity:1;}
+  .modal-panel{
+    position:relative;z-index:1;width:100%;max-width:540px;max-height:calc(100vh - 40px);overflow:auto;
+    background:#fff;border-radius:24px;padding:clamp(24px,3.2vw,34px);
+    box-shadow:0 30px 70px rgba(4,40,32,.34);border:1px solid #E3F0EC;
+    opacity:0;transform:translateY(14px) scale(.985);
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .modal-panel-wide{max-width:680px;}
+  .modal.is-open .modal-panel{opacity:1;transform:none;}
+  .modal-close{
+    position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:#54706A;display:grid;place-items:center;cursor:pointer;
+    transition:background .2s ease,color .2s ease,transform .15s ease;
+  }
+  .modal-close:hover{background:#F1FAF6;color:var(--navy);}
+  .modal-close:active{transform:scale(.95);}
+  .modal-head{display:flex;align-items:flex-start;gap:13px;padding-right:40px;margin-bottom:20px;}
+  .modal-head .m-ico{
+    width:44px;height:44px;flex-shrink:0;border-radius:13px;display:grid;place-items:center;
+    background:var(--sky-soft);color:#0284C7;
+  }
+  .modal-head h3{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.35;}
+  .modal-head p{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.55;}
+
+  .review-form{display:grid;gap:15px;}
+  .review-form[hidden]{display:none;}
+  .review-form .field-note{font-size:11.8px;color:#7E978F;line-height:1.6;}
+  .field-label{display:block;font-size:12.5px;font-weight:800;color:#3C5A52;margin-bottom:7px;letter-spacing:-.01em;}
+  .field-label .req{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#FDECEC;color:#D1493F;font-size:10.5px;font-weight:800;letter-spacing:0;vertical-align:1px;}
+  .rating-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .rating{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:3px;}
+  .rating input{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;background:none;opacity:0;pointer-events:none;}
+  .rating label{
+    font-size:31px;line-height:1;color:#DAE8E3;cursor:pointer;
+    transition:color .15s ease,transform .15s ease;
+  }
+  .rating label:hover{transform:scale(1.06);}
+  .rating label:hover,.rating label:hover ~ label,
+  .rating input:checked + label,.rating input:checked ~ label{color:#F5B323;}
+  .rating input:focus-visible + label{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px;}
+  .rating-value{font-size:13px;font-weight:700;color:#68827A;}
+  .rating-value.is-set{color:#B88200;}
+  .review-form .btn-submit{width:100%;padding:15px;border-radius:13px;font-size:15.5px;margin-top:4px;}
+  .review-form .btn-submit[disabled]{opacity:.7;cursor:progress;transform:none;}
+
+  .review-result{text-align:center;padding:10px 6px 4px;}
+  .review-result[hidden]{display:none;}
+  .review-result .r-ico{
+    width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,#EAF8FF,#E7FBF3);color:#059669;border:1px solid #D8EEE8;
+  }
+  .review-result.is-fail .r-ico{background:#FFF7E8;color:#C58A00;border-color:#F3E3BC;}
+  .review-result h3{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.4;}
+  .review-result p{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.7;}
+  .review-result .r-btns{display:flex;flex-direction:column;gap:9px;margin-top:24px;}
+  .review-result .r-btns .btn{width:100%;padding:14px;border-radius:13px;} 
+  .review-result .r-note{font-size:11.8px;color:#829891;margin-top:11px;line-height:1.6;}
+
+  .story-detail .sd-cat{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
+    background:var(--emerald-soft);color:#047857;font-size:12px;font-weight:800;margin-bottom:14px;
+  }
+  .story-detail h3{font-size:23px;font-weight:800;letter-spacing:-.035em;color:var(--navy);line-height:1.42;padding-right:34px;}
+  .story-detail .sd-date{font-size:12.5px;color:#829891;font-weight:600;margin-top:9px;}
+  .story-detail .sd-img{width:100%;max-height:360px;object-fit:cover;border-radius:16px;margin-top:18px;border:1px solid #E7F2EE;}
+  .story-detail .sd-body{margin-top:20px;display:grid;gap:14px;}
+  .story-detail .sd-body p{font-size:15px;color:#31504A;line-height:1.85;}
+  .story-detail .sd-cta{
+    margin-top:26px;padding:20px 22px;border-radius:16px;
+    background:linear-gradient(120deg,#EFF9FE,#EAFBF3);border:1px solid #D8EEE8;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .story-detail .sd-cta strong{font-size:14.5px;font-weight:800;color:var(--navy);}
+
   /* ---------- Footer ---------- */
   .footer{background:linear-gradient(180deg,#065F46 0%,#043D2E 100%);color:#A9C9BE;padding:52px 0 34px;}
   .footer-top{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.10);}
@@ -607,7 +799,8 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:1080px){
-    .nav{gap:24px;}
+    .nav{gap:19px;}
+    .nav a.nav-link{font-size:14px;}
     .nav-tel{display:none;}
     .hero .wrap{grid-template-columns:1fr .92fr;gap:36px;}
     .float-chip{display:none;}
@@ -633,6 +826,8 @@
     .process-grid{grid-template-columns:repeat(2,1fr);row-gap:38px;}
     .process-grid::before{display:none;}
     .contact-grid{grid-template-columns:1fr;}
+    .story-grid{grid-template-columns:repeat(2,1fr);}
+    .review-grid{grid-template-columns:repeat(2,1fr);}
     .mobile-bar{display:block;}
     body{padding-bottom:78px;}
     .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px));}
@@ -657,6 +852,17 @@
     .step h3{margin-bottom:4px;font-size:16.5px;}
     .step p{max-width:none;font-size:13.5px;margin:0;}
     .process-cta{padding:22px 20px;}
+    .story-grid,.review-grid{grid-template-columns:1fr;}
+    .story-empty{padding:18px 20px;gap:14px;}
+    .story-empty .btn{margin-left:0;width:100%;}
+    .story-body{padding:18px 20px 20px;}
+    .filter-row{gap:7px;}
+    .filter-btn{padding:9px 14px;font-size:13px;}
+    .modal{padding:12px;}
+    .modal-panel{max-height:calc(100dvh - 24px);border-radius:20px;padding:22px 20px 26px;}
+    .modal-close{top:10px;right:10px;width:34px;height:34px;}
+    .review-empty .btn{width:100%;}
+    .story-detail h3{font-size:20px;}
     .process-cta .btns{width:100%;}
     .process-cta .btns .btn{flex:1;}
     .c-row{padding:15px 15px;gap:12px;}
@@ -688,6 +894,8 @@
       <a class="nav-link" href="#service">서비스 안내</a>
       <a class="nav-link" href="#target">시공 대상</a>
       <a class="nav-link" href="#process">진행 절차</a>
+      <a class="nav-link" href="#stories">이노크린 이야기</a>
+      <a class="nav-link" href="#reviews">고객 후기</a>
       <a class="nav-link" href="#contact">연락처</a>
     </nav>
 
@@ -715,6 +923,12 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </a>
   <a class="m-link" href="#process">진행 절차
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <a class="m-link" href="#stories">이노크린 이야기
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <a class="m-link" href="#reviews">고객 후기
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </a>
   <a class="m-link" href="#contact">연락처 · 견적 문의
@@ -1019,6 +1233,68 @@
     </div>
   </section>
 
+  <!-- STORIES -->
+  <section class="section" id="stories">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="eyebrow">Inoclean Stories</span>
+          <h2 class="s-title">이노크린이 직접 다녀온<br><em>현장 이야기</em></h2>
+        </div>
+        <p class="s-desc reveal d1" style="margin-top:0;">
+          가정집부터 식당, 사무실까지. 어떤 상황이었고 어떻게 해결했는지
+          실제 현장 기록을 사진과 함께 정리해 올립니다.
+        </p>
+      </div>
+
+      <div class="filter-row reveal" id="storyFilters" role="group" aria-label="이야기 분류">
+        <button class="filter-btn is-active" type="button" data-filter="전체" aria-pressed="true">전체</button>
+        <button class="filter-btn" type="button" data-filter="가정집" aria-pressed="false">가정집</button>
+        <button class="filter-btn" type="button" data-filter="식당·카페" aria-pressed="false">식당·카페</button>
+        <button class="filter-btn" type="button" data-filter="사무실·상가" aria-pressed="false">사무실·상가</button>
+      </div>
+
+      <div class="story-empty reveal" id="storyEmpty" hidden>
+        <span class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 8h7M9 11.5h5"/></svg>
+        </span>
+        <div>
+          <strong>곧 실제 현장 이야기로 채워질 예정입니다</strong>
+          <p>가정집·식당·사무실 맞춤 방역 기록을 차례로 올려드릴게요.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#contact">궁금한 공간 상담하기</a>
+      </div>
+
+      <div class="story-grid" id="storyGrid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal">
+          <span class="eyebrow">Customer Voice</span>
+          <h2 class="s-title">이노크린을 이용해 보신<br><em>고객님들의 후기</em></h2>
+          <p class="s-desc">확인 후 등록된 실제 후기만 모아 두었습니다. 이용해 보셨다면 솔직한 후기를 남겨주세요.</p>
+        </div>
+        <div class="reveal d1">
+          <button class="btn btn-primary" type="button" data-open-review>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 10.1l5.2-.7z"/></svg>
+            후기 작성하기
+          </button>
+        </div>
+      </div>
+
+      <div class="review-grid" id="reviewGrid"></div>
+
+      <div class="review-foot reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4.2"/></svg>
+        <span>보내주신 후기는 확인 후 홈페이지에 등록되며, 광고성·개인정보가 담긴 글은 등록되지 않을 수 있습니다.</span>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="wrap">
@@ -1163,6 +1439,8 @@
         <a href="#service">서비스 안내</a>
         <a href="#target">시공 대상</a>
         <a href="#process">진행 절차</a>
+        <a href="#stories">이노크린 이야기</a>
+        <a href="#reviews">고객 후기</a>
         <a href="#contact">견적 문의</a>
       </div>
     </div>
@@ -1198,6 +1476,104 @@
       </span>
       문자 문의
     </a>
+  </div>
+</div>
+
+<!-- STORY MODAL -->
+<div class="modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel modal-panel-wide" role="document">
+    <button class="modal-close" type="button" data-modal-close aria-label="닫기">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="story-detail" id="storyModalContent"></div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel" role="document">
+    <button class="modal-close" type="button" data-modal-close aria-label="닫기">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="modal-head">
+      <span class="m-ico">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 10.1l5.2-.7z"/></svg>
+      </span>
+      <div>
+        <h3 id="reviewModalTitle">고객 후기 작성</h3>
+        <p>이용하신 공간과 솔직한 후기를 남겨주세요. 확인 후 홈페이지에 등록해 드립니다.</p>
+      </div>
+    </div>
+
+    <form class="review-form" id="reviewForm" novalidate>
+      <div class="field">
+        <label for="rvName">작성자명 / 상호명 <span class="req">필수</span></label>
+        <input id="rvName" name="name" type="text" maxlength="40" placeholder="예) 김은해 / ○○식당" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="rvSpace">이용 공간 <span class="req">필수</span></label>
+        <select id="rvSpace" name="space" required>
+          <option value="" disabled selected>공간을 선택해 주세요</option>
+          <option value="가정집">가정집 · 아파트</option>
+          <option value="식당·카페">식당 · 카페</option>
+          <option value="사무실·상가">사무실 · 상가</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="rvRateLabel">별점 <span class="req">필수</span></span>
+        <div class="rating-row">
+          <div class="rating" role="radiogroup" aria-label="별점 선택">
+            <input type="radio" id="rvRate5" name="rating" value="5"><label for="rvRate5" title="5점"><span aria-hidden="true">★</span><span class="sr-only">5점</span></label>
+            <input type="radio" id="rvRate4" name="rating" value="4"><label for="rvRate4" title="4점"><span aria-hidden="true">★</span><span class="sr-only">4점</span></label>
+            <input type="radio" id="rvRate3" name="rating" value="3"><label for="rvRate3" title="3점"><span aria-hidden="true">★</span><span class="sr-only">3점</span></label>
+            <input type="radio" id="rvRate2" name="rating" value="2"><label for="rvRate2" title="2점"><span aria-hidden="true">★</span><span class="sr-only">2점</span></label>
+            <input type="radio" id="rvRate1" name="rating" value="1"><label for="rvRate1" title="1점"><span aria-hidden="true">★</span><span class="sr-only">1점</span></label>
+          </div>
+          <span class="rating-value" id="rvRatingValue">별점을 선택해 주세요</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rvText">후기 내용 <span class="req">필수</span></label>        <textarea id="rvText" name="message" rows="5" maxlength="1200" placeholder="예) 주방 바퀴벌레 때문에 연락드렸는데, 원인을 찾아주셔서 좋았어요." required></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-submit" type="submit" id="reviewSubmit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L11 14"/><path d="M21.5 3.5l-6.8 17.6-3.7-7.1-7.1-3.7z"/></svg>
+        후기 보내기
+      </button>
+      <p class="field-note">보내주신 내용은 확인 후 홈페이지에 등록됩니다. 개인정보가 담긴 글은 등록되지 않을 수 있습니다.</p>
+    </form>
+
+    <div class="review-result" id="reviewDone" hidden>
+      <span class="r-ico">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      </span>
+      <h3 id="reviewDoneTitle">후기가 접수되었습니다!</h3>
+      <p>확인 후 홈페이지에 등록해 드립니다.<br>소중한 후기 남겨주셔서 감사합니다.</p>
+      <div class="r-btns">
+        <button class="btn btn-primary" type="button" data-modal-close>확인</button>
+      </div>
+      <p class="r-note" id="reviewDoneNote">전송이 지연될 수 있습니다. 급하시면 010-4080-7004로 문자 주세요.</p>
+    </div>
+
+    <div class="review-result is-fail" id="reviewFail" hidden>
+      <span class="r-ico">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.6v.4"/><circle cx="12" cy="12" r="9"/></svg>
+      </span>
+      <h3>지금은 바로 접수가 어려웠어요</h3>
+      <p>네트워크 문제로 전송되지 않았습니다.<br>작성하신 내용을 문자로 바로 보내주세요.</p>
+      <div class="r-btns">
+        <a class="btn btn-primary" id="reviewSmsFail" href="sms:01040807004">문자로 보내기</a>
+        <button class="btn btn-ghost" type="button" id="reviewRetry">다시 시도</button>
+      </div>
+      <p class="r-note">PC에서는 문자 앱이 열리지 않을 수 있습니다. 02-6061-4444로 전화 주셔도 됩니다.</p>
+    </div>
   </div>
 </div>
 
@@ -1423,6 +1799,388 @@
       "sms:" + PHONE.replace(/-/g, "") + (isIOSDevice ? "&body=" : "?body=") + encodeURIComponent(defaultBody)
     );
   }
+
+  /* ================================================================
+     이노크린 이야기 · 고객 후기
+     ----------------------------------------------------------------
+     [이야기 추가 방법]
+     아래 STORIES_DATA 배열에 항목을 하나씩 추가하면 카드가 늘어납니다.
+       category : "가정집" | "식당·카페" | "사무실·상가"
+       title    : 글 제목
+       excerpt  : 카드에 보이는 두세 줄 요약
+       date     : "2026-12-05" 형식
+       image    : (선택) 사진 경로  예) "stories/story-01.jpg"
+       body     : 본문 (문단은 빈 줄로 구분)
+
+     [후기 추가 방법]
+     확인을 마친 후기만 REVIEWS_DATA 배열에 추가하세요.
+       { name:"○○식당", space:"식당·카페", rating:5, date:"2026-12-05", text:"후기 내용" }
+     ================================================================ */
+  var STORIES_DATA = [];
+  var REVIEWS_DATA = [];
+
+  var REVIEW_ENDPOINT = "https://formsubmit.co/ajax/kotony825@gmail.com";
+
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function catKey(v) { return String(v || "").replace(/\s/g, ""); }
+  function prettyDate(d) {
+    var m = String(d || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!m) return String(d || "");
+    var mm = m[2].length < 2 ? "0" + m[2] : m[2];
+    var dd = m[3].length < 2 ? "0" + m[3] : m[3];
+    return m[1] + "." + mm + "." + dd;
+  }
+  function starsMarkup(rating) {
+    var n = Math.max(0, Math.min(5, parseInt(rating, 10) || 0));
+    var out = "";
+    for (var i = 0; i < 5; i++) out += '<span class="' + (i < n ? "" : "off") + '">\u2605</span>';
+    return out;
+  }
+
+  var ICON_HOME = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>';
+  var ICON_CAFE = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h12v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M16 10h2.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M7 5.5c0-1 1-1.2 1-2.2M11 5.5c0-1 1-1.2 1-2.2"/><path d="M3 21h16"/></svg>';
+  var ICON_OFFICE = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8.5 3.5v17M3.5 9.5h17"/><path d="M12.5 13.5h4M12.5 16.5h4"/></svg>';
+  var CATEGORY_ICONS = { "가정집": ICON_HOME, "식당·카페": ICON_CAFE, "사무실·상가": ICON_OFFICE };
+  var CATEGORY_LABELS = { "가정집": "가정집 · 아파트", "식당·카페": "식당 · 카페", "사무실·상가": "사무실 · 상가" };
+
+  function iconFor(cat) { return CATEGORY_ICONS[catKey(cat)] || CATEGORY_ICONS["가정집"]; }
+
+  /* ---------- Modal helpers ---------- */
+  var activeModal = null;
+  var modalReturnFocus = null;
+
+  function openModal(el) {
+    if (!el) return;
+    modalReturnFocus = document.activeElement;
+    el.classList.add("is-open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    activeModal = el;
+    var panel = el.querySelector(".modal-panel");
+    if (panel) panel.scrollTop = 0;
+    var closeBtn = el.querySelector(".modal-close");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeModal() {
+    if (!activeModal) return;
+    activeModal.classList.remove("is-open");
+    activeModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    var back = modalReturnFocus;
+    activeModal = null;
+    modalReturnFocus = null;
+    if (back && back.focus) {
+      try { back.focus({ preventScroll: true }); } catch (err) { back.focus(); }
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-modal-close]"), function (el) {
+    el.addEventListener("click", closeModal);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!activeModal) return;
+    if (e.key === "Escape") { closeModal(); return; }
+    if (e.key !== "Tab") return;
+    var items = Array.prototype.filter.call(
+      activeModal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+      function (x) { return x.offsetParent !== null; }
+    );
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- 이노크린 이야기 ---------- */
+  var storyGrid = document.getElementById("storyGrid");
+  var storyEmpty = document.getElementById("storyEmpty");
+  var storyFilters = document.getElementById("storyFilters");
+  var storyModal = document.getElementById("storyModal");
+  var storyModalContent = document.getElementById("storyModalContent");
+  var storyFilter = "전체";
+
+  function storyCardMarkup(s) {
+    var index = STORIES_DATA.indexOf(s);
+    var cat = s.category || "가정집";
+    var thumb = s.image
+      ? '<img src="' + esc(s.image) + '" alt="' + esc(s.title) + '" loading="lazy">'
+      : iconFor(cat);
+    return '<button class="story-card is-link" type="button" data-story="' + index + '">' +
+      '<span class="story-thumb">' + thumb + '<span class="story-cat">' + esc(CATEGORY_LABELS[catKey(cat)] || cat) + '</span></span>' +
+      '<span class="story-body">' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        (s.excerpt ? '<p>' + esc(s.excerpt) + '</p>' : "") +
+        '<span class="story-meta"><span>' + esc(prettyDate(s.date)) + '</span>' +
+          '<span class="story-more">자세히 보기 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function storyPlaceholderMarkup(cat) {
+    var label = CATEGORY_LABELS[catKey(cat)] || cat;
+    return '<article class="story-card is-placeholder" aria-disabled="true">' +
+      '<span class="story-thumb">' + iconFor(cat) + '<span class="ph-badge">준비 중</span></span>' +
+      '<span class="story-body">' +
+        '<h3>' + esc(label) + ' 이야기</h3>' +
+        '<p>실제 시공 사진과 함께 그 공간에 맞춘 방역 기록을 곧 올려드릴게요.</p>' +
+        '<span class="story-meta"><span>업데이트 예정</span><span class="story-more">곧 공개</span></span>' +
+      '</span>' +
+    '</article>';
+  }
+
+  function renderStories() {
+    if (!storyGrid) return;
+    var list = STORIES_DATA.filter(function (s) {
+      return storyFilter === "전체" || catKey(s.category) === catKey(storyFilter);
+    });
+    if (!list.length) {
+      if (storyEmpty) storyEmpty.hidden = false;
+      var cats = storyFilter === "전체" ? ["가정집", "식당·카페", "사무실·상가"] : [storyFilter];
+      storyGrid.innerHTML = cats.map(storyPlaceholderMarkup).join("");
+      return;
+    }
+    if (storyEmpty) storyEmpty.hidden = true;
+    storyGrid.innerHTML = list.map(storyCardMarkup).join("");
+  }
+
+  function openStory(index) {
+    var s = STORIES_DATA[index];
+    if (!s || !storyModal || !storyModalContent) return;
+    var paras = String(s.body || "").split(/\n{2,}/).filter(function (p) { return p.trim(); });
+    storyModalContent.innerHTML =
+      '<span class="sd-cat">' + esc(CATEGORY_LABELS[catKey(s.category)] || s.category || "현장 이야기") + '</span>' +
+      '<h3 id="storyModalTitle">' + esc(s.title) + '</h3>' +
+      '<p class="sd-date">' + esc(prettyDate(s.date)) + '</p>' +
+      (s.image ? '<img class="sd-img" src="' + esc(s.image) + '" alt="' + esc(s.title) + '">' : "") +
+      (paras.length ? '<div class="sd-body">' + paras.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div>' : "") +
+      '<div class="sd-cta"><strong>비슷한 상황이신가요? 상담은 무료입니다.</strong>' +
+        '<a class="btn btn-navy btn-sm" href="tel:02-6061-4444">02-6061-4444</a></div>';
+    openModal(storyModal);
+  }
+
+  if (storyFilters) {
+    storyFilters.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".filter-btn") : null;
+      if (!btn) return;
+      storyFilter = btn.getAttribute("data-filter") || "전체";
+      Array.prototype.forEach.call(storyFilters.querySelectorAll(".filter-btn"), function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderStories();
+    });
+  }
+
+  if (storyGrid) {
+    storyGrid.addEventListener("click", function (e) {
+      var card = e.target.closest ? e.target.closest("[data-story]") : null;
+      if (!card) return;
+      openStory(parseInt(card.getAttribute("data-story"), 10));
+    });
+  }
+
+  /* ---------- 고객 후기 ---------- */
+  var reviewGrid = document.getElementById("reviewGrid");
+  var reviewModal = document.getElementById("reviewModal");
+  var reviewForm = document.getElementById("reviewForm");
+  var reviewDone = document.getElementById("reviewDone");
+  var reviewFail = document.getElementById("reviewFail");
+  var reviewSubmit = document.getElementById("reviewSubmit");
+  var reviewRetry = document.getElementById("reviewRetry");
+  var reviewSmsFail = document.getElementById("reviewSmsFail");
+  var rvRatingValue = document.getElementById("rvRatingValue");
+
+  function reviewCardMarkup(r) {
+    var rating = Math.max(0, Math.min(5, parseInt(r.rating, 10) || 0));
+    return '<article class="review-card">' +
+      '<div class="review-stars" aria-label="별점 ' + rating + '점">' + starsMarkup(rating) + '</div>' +
+      '<p class="review-text">' + esc(r.text) + '</p>' +
+      '<div class="review-meta">' +
+        '<span class="review-who">' + esc(r.name) + '</span>' +
+        (r.space ? '<span class="review-tag">' + esc(r.space) + '</span>' : "") +
+        '<span style="margin-left:auto;">' + esc(prettyDate(r.date)) + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function reviewEmptyMarkup() {
+    return '<div class="review-empty">' +
+      '<span class="re-stars" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605</span>' +
+      '<strong>첫 번째 고객 후기를 기다리고 있습니다</strong>' +
+      '<p>이노크린을 이용해 보셨다면 솔직한 후기를 남겨주세요.</p>' +
+      '<button class="btn btn-primary" type="button" data-open-review>' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 10.1l5.2-.7z"/></svg>' +
+        '후기 작성하기</button>' +
+      '<span class="review-empty-note">확인 후 홈페이지에 등록해 드립니다</span>' +
+    '</div>';
+  }
+
+  function renderReviews() {
+    if (!reviewGrid) return;
+    reviewGrid.innerHTML = REVIEWS_DATA.length
+      ? REVIEWS_DATA.map(reviewCardMarkup).join("")
+      : reviewEmptyMarkup();
+  }
+
+  var RATING_LABEL = {
+    "1": "1점 · 아쉬웠어요",
+    "2": "2점 · 보통이에요",
+    "3": "3점 · 괜찮았어요",
+    "4": "4점 · 만족해요",
+    "5": "5점 · 정말 만족해요"
+  };
+
+  var rvName = document.getElementById("rvName");
+  var rvSpace = document.getElementById("rvSpace");
+  var rvText = document.getElementById("rvText");
+
+  function setReviewState(state) {
+    if (reviewForm) reviewForm.hidden = state !== "form";
+    if (reviewDone) reviewDone.hidden = state !== "done";
+    if (reviewFail) reviewFail.hidden = state !== "fail";
+    var panel = reviewModal ? reviewModal.querySelector(".modal-panel") : null;
+    if (panel) panel.scrollTop = 0;
+  }
+
+  function resetReviewForm() {
+    if (!reviewForm) return;
+    reviewForm.reset();
+    Array.prototype.forEach.call(reviewForm.querySelectorAll(".is-invalid"), function (el) {
+      el.classList.remove("is-invalid");
+    });
+    if (rvRatingValue) {
+      rvRatingValue.textContent = "별점을 선택해 주세요";
+      rvRatingValue.classList.remove("is-set");
+    }
+    setReviewState("form");
+  }
+
+  function openReview() {
+    if (reviewDone && !reviewDone.hidden) resetReviewForm();
+    else if (reviewFail && !reviewFail.hidden) setReviewState("form");
+    openModal(reviewModal);
+  }
+
+  document.addEventListener("click", function (e) {
+    var trigger = e.target.closest ? e.target.closest("[data-open-review]") : null;
+    if (!trigger) return;
+    e.preventDefault();
+    openReview();
+  });
+
+  if (reviewForm) {
+    [rvName, rvSpace, rvText].forEach(function (el) {
+      if (!el) return;
+      var clear = function () { el.classList.remove("is-invalid"); };
+      el.addEventListener("input", clear);
+      el.addEventListener("change", clear);
+    });
+
+    reviewForm.addEventListener("change", function (e) {
+      if (e.target && e.target.name === "rating" && rvRatingValue) {
+        rvRatingValue.textContent = RATING_LABEL[e.target.value] || (e.target.value + "점");
+        rvRatingValue.classList.add("is-set");
+      }
+    });
+
+    reviewForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var checks = [
+        { el: rvName, bad: !String((rvName && rvName.value) || "").trim(), msg: "작성자명을 입력해 주세요" },
+        { el: rvSpace, bad: !(rvSpace && rvSpace.value), msg: "이용 공간을 선택해 주세요" },
+        { el: rvText, bad: !String((rvText && rvText.value) || "").trim(), msg: "후기 내용을 입력해 주세요" }
+      ];
+      for (var i = 0; i < checks.length; i++) {
+        if (checks[i].bad) {
+          if (checks[i].el) {
+            checks[i].el.classList.add("is-invalid");
+            checks[i].el.focus();
+          }
+          showToast(checks[i].msg, true);
+          return;
+        }
+      }
+
+      var rated = reviewForm.querySelector('input[name="rating"]:checked');
+      if (!rated) {
+        showToast("별점을 선택해 주세요", true);
+        var firstStar = document.getElementById("rvRate5");
+        if (firstStar) firstStar.focus();
+        return;
+      }
+
+      var name = rvName.value.trim();
+      var space = rvSpace.value;
+      var rating = rated.value;
+      var text = rvText.value.trim();
+
+      var originalLabel = reviewSubmit ? reviewSubmit.innerHTML : "";
+      if (reviewSubmit) {
+        reviewSubmit.disabled = true;
+        reviewSubmit.textContent = "보내는 중...";
+      }
+
+      var payload = {
+        _subject: "[이노크린 고객 후기 접수]",
+        _template: "table",
+        _captcha: "false",
+        "작성자": name,
+        "이용 공간": space,
+        "별점": rating + "점",
+        "후기 내용": text
+      };
+
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+
+      fetch(REVIEW_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json().catch(function () { return {}; });
+      }).then(function () {
+        setReviewState("done");
+      }).catch(function () {
+        if (reviewSmsFail) {
+          reviewSmsFail.setAttribute("href", smsHref(
+            ["[이노크린 고객 후기]", "· 작성자: " + name, "· 이용 공간: " + space, "· 별점: " + rating + "점", "· 내용: " + text].join("\n")
+          ));
+        }
+        setReviewState("fail");
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+        if (reviewSubmit) {
+          reviewSubmit.disabled = false;
+          reviewSubmit.innerHTML = originalLabel;
+        }
+      });
+    });
+  }
+
+  if (reviewRetry) {
+    reviewRetry.addEventListener("click", function () { setReviewState("form"); });
+  }
+
+  function smsHref(body) {
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return "sms:" + PHONE.replace(/-/g, "") + (isIOS ? "&body=" : "?body=") + encodeURIComponent(body);
+  }
+
+  renderStories();
+  renderReviews();
 
   /* ---------- Smooth anchor offset (fallback for older browsers) ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
