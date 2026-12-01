@@ -511,6 +511,7 @@
   .field label .opt{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#F0F5F3;color:#6E867D;font-size:10.5px;font-weight:800;letter-spacing:0;vertical-align:1px;}
   .field-hint{margin-top:6px;font-size:12px;font-weight:700;color:#5E7B72;line-height:1.6;letter-spacing:-.01em;}
   .field .is-invalid,.field.is-invalid input,.field.is-invalid select,.field.is-invalid textarea{border-color:#EE8F87;background:#FFF7F6;}
+  .field input.is-invalid:focus,.field select.is-invalid:focus,.field textarea.is-invalid:focus{border-color:#EE8F87;background:#FFF7F6;box-shadow:0 0 0 4px rgba(238,143,135,.18);}
   .field input,.field select,.field textarea{
     width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);
     padding:13px 14px;border-radius:12px;border:1px solid #DCEDE7;background:#F8FDFB;
@@ -1489,8 +1490,8 @@
     <form class="review-form" id="reviewForm" novalidate>
       <div class="field">
         <label for="rvName">작성자명 / 상호명 <span class="req">필수</span></label>
-        <input id="rvName" name="name" type="text" maxlength="40" placeholder="예) 김은해 / ○○식당" autocomplete="name" required>
-        <p class="field-hint">홈페이지 공개 시 가운데 글자가 *로 가려져 표시됩니다 (예: 고*해).</p>
+        <input id="rvName" name="name" type="text" maxlength="40" placeholder="예) 김이노 / ○○식당" autocomplete="name" required>
+        <p class="field-hint">홈페이지 공개 시 가운데 글자가 *로 가려져 표시됩니다 (예: 김*노).</p>
       </div>
 
       <div class="field">
@@ -1523,14 +1524,14 @@
       </div>
 
       <div class="field">
-        <label for="rvContact">확인용 연락처 (전화번호 또는 뒷 4자리) <span class="req">필수</span></label>
-        <input id="rvContact" name="contact" type="text" maxlength="24" placeholder="예) 010-1234-5678 또는 5678" autocomplete="tel" inputmode="tel" required>
+        <label for="rvContact">확인용 연락처 <span class="req">필수</span></label>
+        <input id="rvContact" name="contact" type="text" maxlength="24" placeholder="예) 010-1234-5678" autocomplete="tel" inputmode="tel" required>
         <p class="field-hint">방역 이용 확인용으로만 사용되며, 홈페이지에는 공개되지 않습니다.</p>
       </div>
 
       <div class="field">
-        <label for="rvSite">시공 지역 · 날짜 <span class="opt">선택</span></label>
-        <input id="rvSite" name="site" type="text" maxlength="60" placeholder="예: 양천구 목동 · 11월 말">
+        <label for="rvSite">시공 지역 · 날짜 <span class="req">필수</span></label>
+        <input id="rvSite" name="site" type="text" maxlength="60" placeholder="예: 양천구 목동 · 11월 말" required>
       </div>
 
       <button class="btn btn-primary btn-submit" type="submit" id="reviewSubmit">
@@ -1834,7 +1835,7 @@
   }
 
   /* 작성자명·상호 가리기: 홈페이지에는 가운데 글자를 *로 바꿔서 표시합니다.
-     고은 → 고* / 고은해 → 고*해 / 이노크린 → 이**린 (공백은 그대로 유지) */
+     김노 → 김* / 김이노 → 김*노 / 이노크린 → 이**린 (공백은 그대로 유지) */
   function maskReviewAuthor(raw) {
     var s = String(raw == null ? "" : raw).trim();
     if (!s) return "";
@@ -2085,11 +2086,13 @@
     reviewForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
+      var contactDigits = String((rvContact && rvContact.value) || "").replace(/[^0-9]/g, "");
       var checks = [
         { el: rvName, bad: !String((rvName && rvName.value) || "").trim(), msg: "작성자명을 입력해 주세요" },
         { el: rvSpace, bad: !(rvSpace && rvSpace.value), msg: "이용 공간을 선택해 주세요" },
         { el: rvText, bad: !String((rvText && rvText.value) || "").trim(), msg: "후기 내용을 입력해 주세요" },
-        { el: rvContact, bad: !String((rvContact && rvContact.value) || "").trim(), msg: "확인용 연락처를 입력해 주세요" }
+        { el: rvContact, bad: contactDigits.length < 9, msg: "확인용 연락처 전체 번호를 입력해 주세요" },
+        { el: rvSite, bad: !String((rvSite && rvSite.value) || "").trim(), msg: "시공 지역과 날짜를 입력해 주세요" }
       ];
       for (var i = 0; i < checks.length; i++) {
         if (checks[i].bad) {
