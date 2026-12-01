@@ -1819,6 +1819,8 @@
   var STORIES_DATA = [];
   var REVIEWS_DATA = [];
 
+  /* 후기 접수 주소: formsubmit.co (2026-12-01 활성화 완료)
+     접수된 후기는 kotony825@gmail.com 으로 제목 "[이노크린 고객 후기 접수]" 로 도착합니다. */
   var REVIEW_ENDPOINT = "https://formsubmit.co/ajax/kotony825@gmail.com";
 
   function esc(str) {
@@ -2149,8 +2151,18 @@
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json().catch(function () { return {}; });
-      }).then(function () {
+        return res.text();
+      }).then(function (raw) {
+        var accepted = null;
+        try {
+          var body = JSON.parse(raw);
+          if (body && typeof body.success !== "undefined") {
+            accepted = String(body.success) === "true";
+          }
+        } catch (err) {
+          accepted = null;
+        }
+        if (accepted === false) throw new Error("not accepted");
         setReviewState("done");
       }).catch(function () {
         if (reviewSmsFail) {
